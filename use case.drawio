@@ -117,7 +117,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="mPmKTHlfpaI3i2Z2JDfN" name="phân rã">
-    <mxGraphModel dx="3907" dy="2286" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="2712" dy="1903" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -919,19 +919,9 @@
             <mxGeometry height="52" width="199" x="2941.9999999999995" y="1602.75" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Chuyển đổi vị trí&lt;br&gt;công tác &amp;amp; bộ phận" plantUmlId="uc_9" plantUmlBaseStyle="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" plantUmlBaseValue="Chuyển đổi vị trí&lt;br&gt;công tác &amp;amp; bộ phận" id="WHs3yAlXlu3FV0qj1aDk-49">
-          <mxCell parent="WHs3yAlXlu3FV0qj1aDk-39" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" vertex="1">
-            <mxGeometry height="52" width="191" x="2327" y="1386.5" as="geometry" />
-          </mxCell>
-        </UserObject>
         <UserObject label="Khóa quyền truy cập&lt;br&gt;tài khoản ngay lập tức" plantUmlId="uc_10" plantUmlBaseStyle="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" plantUmlBaseValue="Khóa quyền truy cập&lt;br&gt;tài khoản ngay lập tức" id="WHs3yAlXlu3FV0qj1aDk-50">
           <mxCell parent="WHs3yAlXlu3FV0qj1aDk-39" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" vertex="1">
-            <mxGeometry height="52" width="223" x="3086" y="1839" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Bảo toàn lịch sử&lt;br&gt;phiếu đã xử lý" plantUmlId="uc_11" plantUmlBaseStyle="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" plantUmlBaseValue="Bảo toàn lịch sử&lt;br&gt;phiếu đã xử lý" id="WHs3yAlXlu3FV0qj1aDk-51">
-          <mxCell parent="WHs3yAlXlu3FV0qj1aDk-39" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" vertex="1">
-            <mxGeometry height="52" width="165" x="2999" y="1750.5" as="geometry" />
+            <mxGeometry height="52" width="223" x="3181" y="1839" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="Mã hóa mật khẩu&lt;br&gt;đăng nhập" plantUmlId="uc_12" plantUmlBaseStyle="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" plantUmlBaseValue="Mã hóa mật khẩu&lt;br&gt;đăng nhập" id="WHs3yAlXlu3FV0qj1aDk-52">
@@ -974,18 +964,8 @@
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="" plantUmlId="rel_20" plantUmlBaseStyle="endArrow=block;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=18;edgeStyle=none;rounded=0;html=1;strokeWidth=1.3;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="WHs3yAlXlu3FV0qj1aDk-60">
-          <mxCell edge="1" parent="WHs3yAlXlu3FV0qj1aDk-39" source="WHs3yAlXlu3FV0qj1aDk-49" style="endArrow=block;endFill=0;strokeColor=#000000;fontColor=#000000;fontSize=18;edgeStyle=none;rounded=0;html=1;strokeWidth=1.3;fontFamily=Arial;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="WHs3yAlXlu3FV0qj1aDk-46">
-            <mxGeometry relative="1" as="geometry" />
-          </mxCell>
-        </UserObject>
         <UserObject label="«include»" plantUmlId="rel_21" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#000000;fontColor=#000000;fontSize=18;edgeStyle=none;rounded=0;html=1;strokeWidth=1.3;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«include»" id="WHs3yAlXlu3FV0qj1aDk-61">
           <mxCell edge="1" parent="WHs3yAlXlu3FV0qj1aDk-39" source="WHs3yAlXlu3FV0qj1aDk-47" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#000000;fontColor=#000000;fontSize=18;edgeStyle=none;rounded=0;html=1;strokeWidth=1.3;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="WHs3yAlXlu3FV0qj1aDk-50">
-            <mxGeometry relative="1" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="«include»" plantUmlId="rel_22" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#000000;fontColor=#000000;fontSize=18;edgeStyle=none;rounded=0;html=1;strokeWidth=1.3;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«include»" id="WHs3yAlXlu3FV0qj1aDk-62">
-          <mxCell edge="1" parent="WHs3yAlXlu3FV0qj1aDk-39" source="WHs3yAlXlu3FV0qj1aDk-47" style="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#000000;fontColor=#000000;fontSize=18;edgeStyle=none;rounded=0;html=1;strokeWidth=1.3;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="WHs3yAlXlu3FV0qj1aDk-51">
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </UserObject>
@@ -1141,7 +1121,7 @@
         </UserObject>
         <UserObject label="Xuất file báo cáo&lt;br&gt;(PDF / Excel)" plantUmlId="uc_5" plantUmlBaseStyle="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" plantUmlBaseValue="Xuất file báo cáo&lt;br&gt;(PDF / Excel)" id="WHs3yAlXlu3FV0qj1aDk-71">
           <mxCell parent="WHs3yAlXlu3FV0qj1aDk-65" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" vertex="1">
-            <mxGeometry height="52" width="172" x="4994" y="1700.25" as="geometry" />
+            <mxGeometry height="52" width="172" x="5055" y="1705.75" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="Xuất file báo cáo&lt;br&gt;(PDF / Excel)" plantUmlId="uc_5" plantUmlBaseStyle="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontColor=#000000;fontSize=18;shadow=0;strokeWidth=1;fontFamily=Arial;" plantUmlBaseValue="Xuất file báo cáo&lt;br&gt;(PDF / Excel)" id="WHs3yAlXlu3FV0qj1aDk-95">
