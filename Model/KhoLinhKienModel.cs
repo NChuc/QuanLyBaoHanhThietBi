@@ -20,6 +20,7 @@
         public int SoLuong { get; set; }
         public string MaChungTuThamChieu { get; set; } = "";
         public string KyHieuThuKho { get; set; } = "";
+        public DateTime NgayGiaoDich { get; set; }
     }
 
     // Lớp dùng để trả về cảnh báo tồn kho tối thiểu và đề xuất nhập bổ sung
@@ -44,7 +45,7 @@
         public string TenLinhKien { get; set; } = "";
         public int SoLuong { get; set; }
         public decimal DonGia { get; set; }
-        public string TrangThaiDeXuat { get; set; } = "CHO_DUYET"; // CHO_DUYET | DA_DUYET | TU_CHOI
+        public string TrangThaiDeXuat { get; set; } = "CHO_DUYET"; // CHO_DUYET | DA_XUAT_KHO | TU_CHOI
         public string KyHieuKyThuatVien { get; set; } = "";
         public string? KyHieuThuKho { get; set; }
     }
