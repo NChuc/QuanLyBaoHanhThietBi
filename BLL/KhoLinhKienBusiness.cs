@@ -121,19 +121,7 @@ namespace BLL
                 throw new Exception("Tồn kho không đủ để duyệt xuất (hiện còn: " + lk.SoLuongTon + ").");
             }
 
-            GiaoDichKhoModel gd = new GiaoDichKhoModel();
-            gd.MaLinhKien = lk.MaLinhKien;
-            gd.SoLuong = dx.SoLuong;
-            gd.MaChungTuThamChieu = "DX-" + dx.MaDeXuat;
-            gd.KyHieuThuKho = kyHieuThuKho;
-
-            bool daXuat = _repo.XuatKhoSuaChua(gd);
-            if (!daXuat)
-            {
-                return false;
-            }
-
-            return _repo.CapNhatTrangThaiDeXuat(maDeXuat, "DA_DUYET", kyHieuThuKho);
+            return _repo.DuyetDeXuatVaXuatKho(maDeXuat, lk.MaLinhKien, dx.SoLuong, kyHieuThuKho);
         }
 
         // Thủ kho từ chối đề xuất

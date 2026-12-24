@@ -26,5 +26,6 @@ namespace DAL.Interfaces
         bool NhapKho(GiaoDichKhoModel gd);
         bool XuatKhoSuaChua(GiaoDichKhoModel gd);
         bool HoanTraKhiHuy(GiaoDichKhoModel gd);
+        bool DuyetDeXuatVaXuatKho(int maDeXuat, int maLinhKien, int soLuong, string kyHieuThuKho);
     }
 }

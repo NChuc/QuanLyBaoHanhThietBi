@@ -74,6 +74,11 @@ namespace BLL
 
         public TaiKhoanModel? DangNhap(string tenDangNhap, string matKhau)
         {
+            if (string.IsNullOrWhiteSpace(tenDangNhap) || string.IsNullOrWhiteSpace(matKhau))
+            {
+                return null;
+            }
+
             var tk = _repo.TimTaiKhoanTheoTenDangNhap(tenDangNhap);
             if (tk == null || tk.BiKhoa)
             {
@@ -81,17 +86,22 @@ namespace BLL
             }
 
             string matKhauDaMaHoa = MaHoaMatKhau(matKhau);
-            if (tk.MatKhauMaHoa != matKhauDaMaHoa && tk.MatKhauMaHoa != matKhau)
+            if (tk.MatKhauMaHoa != matKhauDaMaHoa)
             {
                 return null;
             }
 
-            tk.MatKhauMaHoa = ""; // Không trả mật khẩu về cho client
+            tk.MatKhauMaHoa = "";
             return tk;
         }
 
         public int TaoTaiKhoan(TaiKhoanModel tk)
         {
+            if (string.IsNullOrWhiteSpace(tk.MatKhauMaHoa))
+            {
+                throw new Exception("Mật khẩu không được để trống.");
+            }
+
             tk.MatKhauMaHoa = MaHoaMatKhau(tk.MatKhauMaHoa);
             return _repo.ThemTaiKhoan(tk);
         }
