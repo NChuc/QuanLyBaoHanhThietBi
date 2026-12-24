@@ -1,6 +1,11 @@
-﻿using DAL.Helper.Interfaces;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using DAL.Helper.Interfaces;
 using DAL.Interfaces;
 using Dapper;
+using Microsoft.Data.SqlClient;
 using Model;
 
 namespace DAL
@@ -14,71 +19,182 @@ namespace DAL
             _dbFactory = dbFactory;
         }
 
-        // Lấy danh sách tất cả linh kiện
         public List<LinhKienModel> LayTatCaLinhKien()
         {
             string sql = "SELECT * FROM LinhKien ORDER BY MaLinhKien DESC";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Query<LinhKienModel>(sql).ToList();
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Query<LinhKienModel>(sql).ToList();
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi lấy danh sách linh kiện: " + ex.Message);
+                return new List<LinhKienModel>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return new List<LinhKienModel>();
+            }
         }
 
-        // Tìm 1 linh kiện theo mã
         public LinhKienModel? TimLinhKienTheoId(int maLinhKien)
         {
             string sql = "SELECT * FROM LinhKien WHERE MaLinhKien = @MaLinhKien";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.QueryFirstOrDefault<LinhKienModel>(sql, new { MaLinhKien = maLinhKien });
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.QueryFirstOrDefault<LinhKienModel>(sql, new { MaLinhKien = maLinhKien });
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi tìm linh kiện theo ID: " + ex.Message);
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return null;
+            }
         }
 
-        // Lấy danh sách linh kiện có tồn kho <= định mức tối thiểu (cảnh báo)
         public List<LinhKienModel> LayDanhSachSapHetHang()
         {
             string sql = "SELECT * FROM LinhKien WHERE SoLuongTon <= TonToiThieu ORDER BY SoLuongTon ASC";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Query<LinhKienModel>(sql).ToList();
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Query<LinhKienModel>(sql).ToList();
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi lấy linh kiện sắp hết hàng: " + ex.Message);
+                return new List<LinhKienModel>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return new List<LinhKienModel>();
+            }
         }
 
-        // Lấy lịch sử giao dịch kho
         public List<GiaoDichKhoModel> LayTatCaGiaoDich()
         {
             string sql = "SELECT * FROM GiaoDichKho ORDER BY MaGiaoDich DESC";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Query<GiaoDichKhoModel>(sql).ToList();
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Query<GiaoDichKhoModel>(sql).ToList();
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi lấy giao dịch kho: " + ex.Message);
+                return new List<GiaoDichKhoModel>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return new List<GiaoDichKhoModel>();
+            }
         }
 
-        // Tìm linh kiện theo ký hiệu (để tự lấy TenLinhKien và DonGia khi tạo đề xuất)
         public LinhKienModel? TimLinhKienTheoKyHieu(string kyHieuLinhKien)
         {
             string sql = "SELECT * FROM LinhKien WHERE KyHieuLinhKien = @KyHieuLinhKien";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.QueryFirstOrDefault<LinhKienModel>(sql, new { KyHieuLinhKien = kyHieuLinhKien });
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.QueryFirstOrDefault<LinhKienModel>(sql, new { KyHieuLinhKien = kyHieuLinhKien });
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi tìm linh kiện theo ký hiệu: " + ex.Message);
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return null;
+            }
         }
 
-        // Lấy tất cả phiếu đề xuất linh kiện
         public List<DeXuatLinhKienModel> LayTatCaDeXuat()
         {
             string sql = "SELECT * FROM DeXuatLinhKien ORDER BY MaDeXuat DESC";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Query<DeXuatLinhKienModel>(sql).ToList();
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Query<DeXuatLinhKienModel>(sql).ToList();
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi lấy danh sách đề xuất: " + ex.Message);
+                return new List<DeXuatLinhKienModel>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return new List<DeXuatLinhKienModel>();
+            }
         }
 
-        // Lấy đề xuất linh kiện theo mã phiếu bảo trì
         public List<DeXuatLinhKienModel> LayDeXuatTheoMaPhieu(int maPhieu)
         {
             string sql = "SELECT * FROM DeXuatLinhKien WHERE MaPhieu = @MaPhieu ORDER BY MaDeXuat DESC";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Query<DeXuatLinhKienModel>(sql, new { MaPhieu = maPhieu }).ToList();
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Query<DeXuatLinhKienModel>(sql, new { MaPhieu = maPhieu }).ToList();
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi lấy đề xuất theo phiếu: " + ex.Message);
+                return new List<DeXuatLinhKienModel>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return new List<DeXuatLinhKienModel>();
+            }
         }
 
-        // Tìm 1 đề xuất theo mã
         public DeXuatLinhKienModel? TimDeXuatTheoId(int maDeXuat)
         {
             string sql = "SELECT * FROM DeXuatLinhKien WHERE MaDeXuat = @MaDeXuat";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.QueryFirstOrDefault<DeXuatLinhKienModel>(sql, new { MaDeXuat = maDeXuat });
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.QueryFirstOrDefault<DeXuatLinhKienModel>(sql, new { MaDeXuat = maDeXuat });
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine("Lỗi SQL khi tìm đề xuất theo ID: " + ex.Message);
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi hệ thống: " + ex.Message);
+                return null;
+            }
         }
 
-        // Tạo phiếu đề xuất linh kiện mới
         public int TaoDeXuatLinhKien(DeXuatLinhKienModel dx)
         {
             string sql = @"
@@ -90,11 +206,23 @@ namespace DAL
                     (@NewId, @MaPhieu, @KyHieuLinhKien, @TenLinhKien, @SoLuong, @DonGia,
                      @TrangThaiDeXuat, @KyHieuKyThuatVien, @KyHieuThuKho);
                 SELECT @NewId;";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.ExecuteScalar<int>(sql, dx);
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.ExecuteScalar<int>(sql, dx);
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi tạo đề xuất linh kiện: " + ex.Message);
+            }
         }
 
-        // Cập nhật trạng thái phiếu đề xuất (DA_DUYET / TU_CHOI)
         public bool CapNhatTrangThaiDeXuat(int maDeXuat, string trangThaiMoi, string kyHieuThuKho)
         {
             string sql = @"
@@ -102,17 +230,28 @@ namespace DAL
                 SET TrangThaiDeXuat = @TrangThaiMoi,
                     KyHieuThuKho = @KyHieuThuKho
                 WHERE MaDeXuat = @MaDeXuat";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Execute(sql, new
+            try
             {
-                MaDeXuat = maDeXuat,
-                TrangThaiMoi = trangThaiMoi,
-                KyHieuThuKho = kyHieuThuKho
-            }) > 0;
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Execute(sql, new
+                    {
+                        MaDeXuat = maDeXuat,
+                        TrangThaiMoi = trangThaiMoi,
+                        KyHieuThuKho = kyHieuThuKho
+                    }) > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi cập nhật đề xuất: " + ex.Message);
+            }
         }
 
-
-        // Thêm linh kiện mới
         public int ThemLinhKien(LinhKienModel lk)
         {
             string sql = @"
@@ -122,11 +261,23 @@ namespace DAL
                 VALUES
                     (@NewId, @KyHieuLinhKien, @TenLinhKien, @DonViTinh, @GiaNhap, @GiaBan, @SoLuongTon, @TonToiThieu);
                 SELECT @NewId;";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.ExecuteScalar<int>(sql, lk);
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.ExecuteScalar<int>(sql, lk);
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi thêm linh kiện: " + ex.Message);
+            }
         }
 
-        // Sửa thông tin linh kiện
         public bool CapNhatLinhKien(LinhKienModel lk)
         {
             string sql = @"
@@ -138,133 +289,300 @@ namespace DAL
                     GiaBan = @GiaBan,
                     TonToiThieu = @TonToiThieu
                 WHERE MaLinhKien = @MaLinhKien";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Execute(sql, lk) > 0;
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Execute(sql, lk) > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi cập nhật linh kiện: " + ex.Message);
+            }
         }
 
-        // Xóa linh kiện
         public bool XoaLinhKien(int maLinhKien)
         {
             string sql = "DELETE FROM LinhKien WHERE MaLinhKien = @MaLinhKien";
-            using var conn = _dbFactory.CreateConnection();
-            return conn.Execute(sql, new { MaLinhKien = maLinhKien }) > 0;
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    return conn.Execute(sql, new { MaLinhKien = maLinhKien }) > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi xóa linh kiện: " + ex.Message);
+            }
         }
 
-        // NHẬP KHO BỔ SUNG: tự động cộng SoLuongTon + ghi GiaoDichKho
         public bool NhapKho(GiaoDichKhoModel gd)
         {
-            using var conn = _dbFactory.CreateConnection();
-            conn.Open();
-            using var tran = conn.BeginTransaction();
-
             try
             {
-                string sqlUpdate = @"
-                    UPDATE LinhKien
-                    SET SoLuongTon = SoLuongTon + @SoLuong
-                    WHERE MaLinhKien = @MaLinhKien";
-
-                int soDong = conn.Execute(sqlUpdate, gd, tran);
-                if (soDong == 0)
+                using (IDbConnection conn = _dbFactory.CreateConnection())
                 {
-                    tran.Rollback();
-                    return false;
+                    conn.Open();
+                    using (IDbTransaction tran = conn.BeginTransaction())
+                    {
+                        try
+                        {
+                            string sqlUpdate = @"
+                                UPDATE LinhKien
+                                SET SoLuongTon = SoLuongTon + @SoLuong
+                                WHERE MaLinhKien = @MaLinhKien";
+
+                            int soDong = conn.Execute(sqlUpdate, gd, tran);
+                            if (soDong == 0)
+                            {
+                                tran.Rollback();
+                                return false;
+                            }
+
+                            string sqlInsert = @"
+                                DECLARE @NewGD INT = (SELECT ISNULL(MAX(MaGiaoDich), 0) + 1 FROM GiaoDichKho);
+                                INSERT INTO GiaoDichKho
+                                    (MaGiaoDich, MaLinhKien, LoaiGiaoDich, SoLuong, MaChungTuThamChieu, KyHieuThuKho)
+                                VALUES
+                                    (@NewGD, @MaLinhKien, 'NHAP_KHO', @SoLuong, @MaChungTuThamChieu, @KyHieuThuKho);";
+
+                            conn.Execute(sqlInsert, gd, tran);
+                            tran.Commit();
+                            return true;
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
                 }
-
-                string sqlInsert = @"
-                    DECLARE @NewGD INT = (SELECT ISNULL(MAX(MaGiaoDich), 0) + 1 FROM GiaoDichKho);
-                    INSERT INTO GiaoDichKho
-                        (MaGiaoDich, MaLinhKien, LoaiGiaoDich, SoLuong, MaChungTuThamChieu, KyHieuThuKho)
-                    VALUES
-                        (@NewGD, @MaLinhKien, 'NHAP_KHO', @SoLuong, @MaChungTuThamChieu, @KyHieuThuKho);";
-
-                conn.Execute(sqlInsert, gd, tran);
-                tran.Commit();
-                return true;
             }
-            catch
+            catch (SqlException ex)
             {
-                tran.Rollback();
-                throw;
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi nhập kho: " + ex.Message);
             }
         }
 
-        // XUẤT KHO SỬA CHỮA: tự động trừ SoLuongTon (chỉ trừ nếu đủ hàng) + ghi GiaoDichKho
         public bool XuatKhoSuaChua(GiaoDichKhoModel gd)
         {
-            using var conn = _dbFactory.CreateConnection();
-            conn.Open();
-            using var tran = conn.BeginTransaction();
-
             try
             {
-                string sqlUpdate = @"
-                    UPDATE LinhKien
-                    SET SoLuongTon = SoLuongTon - @SoLuong
-                    WHERE MaLinhKien = @MaLinhKien
-                      AND SoLuongTon >= @SoLuong";
-
-                int soDong = conn.Execute(sqlUpdate, gd, tran);
-                if (soDong == 0)
+                using (IDbConnection conn = _dbFactory.CreateConnection())
                 {
-                    tran.Rollback();
-                    return false; // Không đủ tồn kho hoặc không tìm thấy linh kiện
+                    conn.Open();
+                    using (IDbTransaction tran = conn.BeginTransaction())
+                    {
+                        try
+                        {
+                            string sqlUpdate = @"
+                                UPDATE LinhKien
+                                SET SoLuongTon = SoLuongTon - @SoLuong
+                                WHERE MaLinhKien = @MaLinhKien
+                                  AND SoLuongTon >= @SoLuong";
+
+                            int soDong = conn.Execute(sqlUpdate, gd, tran);
+                            if (soDong == 0)
+                            {
+                                tran.Rollback();
+                                return false;
+                            }
+
+                            string sqlInsert = @"
+                                DECLARE @NewGD INT = (SELECT ISNULL(MAX(MaGiaoDich), 0) + 1 FROM GiaoDichKho);
+                                INSERT INTO GiaoDichKho
+                                    (MaGiaoDich, MaLinhKien, LoaiGiaoDich, SoLuong, MaChungTuThamChieu, KyHieuThuKho)
+                                VALUES
+                                    (@NewGD, @MaLinhKien, 'XUAT_SUA_CHUA', @SoLuong, @MaChungTuThamChieu, @KyHieuThuKho);";
+
+                            conn.Execute(sqlInsert, gd, tran);
+                            tran.Commit();
+                            return true;
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
                 }
-
-                string sqlInsert = @"
-                    DECLARE @NewGD INT = (SELECT ISNULL(MAX(MaGiaoDich), 0) + 1 FROM GiaoDichKho);
-                    INSERT INTO GiaoDichKho
-                        (MaGiaoDich, MaLinhKien, LoaiGiaoDich, SoLuong, MaChungTuThamChieu, KyHieuThuKho)
-                    VALUES
-                        (@NewGD, @MaLinhKien, 'XUAT_SUA_CHUA', @SoLuong, @MaChungTuThamChieu, @KyHieuThuKho);";
-
-                conn.Execute(sqlInsert, gd, tran);
-                tran.Commit();
-                return true;
             }
-            catch
+            catch (SqlException ex)
             {
-                tran.Rollback();
-                throw;
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi xuất kho: " + ex.Message);
             }
         }
 
-        // HOÀN TRẢ KHO KHI HỦY: tự động cộng lại SoLuongTon + ghi GiaoDichKho
         public bool HoanTraKhiHuy(GiaoDichKhoModel gd)
         {
-            using var conn = _dbFactory.CreateConnection();
-            conn.Open();
-            using var tran = conn.BeginTransaction();
-
             try
             {
-                string sqlUpdate = @"
-                    UPDATE LinhKien
-                    SET SoLuongTon = SoLuongTon + @SoLuong
-                    WHERE MaLinhKien = @MaLinhKien";
-
-                int soDong = conn.Execute(sqlUpdate, gd, tran);
-                if (soDong == 0)
+                using (IDbConnection conn = _dbFactory.CreateConnection())
                 {
-                    tran.Rollback();
-                    return false;
+                    conn.Open();
+                    using (IDbTransaction tran = conn.BeginTransaction())
+                    {
+                        try
+                        {
+                            string sqlUpdate = @"
+                                UPDATE LinhKien
+                                SET SoLuongTon = SoLuongTon + @SoLuong
+                                WHERE MaLinhKien = @MaLinhKien";
+
+                            int soDong = conn.Execute(sqlUpdate, gd, tran);
+                            if (soDong == 0)
+                            {
+                                tran.Rollback();
+                                return false;
+                            }
+
+                            string sqlInsert = @"
+                                DECLARE @NewGD INT = (SELECT ISNULL(MAX(MaGiaoDich), 0) + 1 FROM GiaoDichKho);
+                                INSERT INTO GiaoDichKho
+                                    (MaGiaoDich, MaLinhKien, LoaiGiaoDich, SoLuong, MaChungTuThamChieu, KyHieuThuKho)
+                                VALUES
+                                    (@NewGD, @MaLinhKien, 'HOAN_TRA_KHO', @SoLuong, @MaChungTuThamChieu, @KyHieuThuKho);";
+
+                            conn.Execute(sqlInsert, gd, tran);
+                            tran.Commit();
+                            return true;
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
                 }
-
-                string sqlInsert = @"
-                    DECLARE @NewGD INT = (SELECT ISNULL(MAX(MaGiaoDich), 0) + 1 FROM GiaoDichKho);
-                    INSERT INTO GiaoDichKho
-                        (MaGiaoDich, MaLinhKien, LoaiGiaoDich, SoLuong, MaChungTuThamChieu, KyHieuThuKho)
-                    VALUES
-                        (@NewGD, @MaLinhKien, 'HOAN_TRA_KHO', @SoLuong, @MaChungTuThamChieu, @KyHieuThuKho);";
-
-                conn.Execute(sqlInsert, gd, tran);
-                tran.Commit();
-                return true;
             }
-            catch
+            catch (SqlException ex)
             {
-                tran.Rollback();
-                throw;
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi hoàn trả kho: " + ex.Message);
+            }
+        }
+
+        public bool DuyetDeXuatVaXuatKho(int maDeXuat, int maLinhKien, int soLuong, string kyHieuThuKho)
+        {
+            try
+            {
+                using (IDbConnection conn = _dbFactory.CreateConnection())
+                {
+                    conn.Open();
+                    using (IDbTransaction tran = conn.BeginTransaction())
+                    {
+                        try
+                        {
+                            string sqlTruKho = @"
+                                UPDATE LinhKien
+                                SET SoLuongTon = SoLuongTon - @SoLuong
+                                WHERE MaLinhKien = @MaLinhKien
+                                  AND SoLuongTon >= @SoLuong";
+
+                            int dongKho = conn.Execute(sqlTruKho, new
+                            {
+                                MaLinhKien = maLinhKien,
+                                SoLuong = soLuong
+                            }, tran);
+
+                            if (dongKho == 0)
+                            {
+                                tran.Rollback();
+                                return false;
+                            }
+
+                            string sqlGiaoDich = @"
+                                DECLARE @NewGD INT = (SELECT ISNULL(MAX(MaGiaoDich), 0) + 1 FROM GiaoDichKho);
+                                INSERT INTO GiaoDichKho
+                                    (MaGiaoDich, MaLinhKien, LoaiGiaoDich, SoLuong, MaChungTuThamChieu, KyHieuThuKho)
+                                VALUES
+                                    (@NewGD, @MaLinhKien, 'XUAT_SUA_CHUA', @SoLuong, @MaChungTu, @KyHieuThuKho);";
+
+                            conn.Execute(sqlGiaoDich, new
+                            {
+                                MaLinhKien = maLinhKien,
+                                SoLuong = soLuong,
+                                MaChungTu = "DX-" + maDeXuat,
+                                KyHieuThuKho = kyHieuThuKho
+                            }, tran);
+
+                            string sqlCapNhatDX = @"
+                                UPDATE DeXuatLinhKien
+                                SET TrangThaiDeXuat = 'DA_XUAT_KHO',
+                                    KyHieuThuKho = @KyHieuThuKho
+                                WHERE MaDeXuat = @MaDeXuat
+                                  AND TrangThaiDeXuat = 'CHO_DUYET'";
+
+                            int dongDX = conn.Execute(sqlCapNhatDX, new
+                            {
+                                MaDeXuat = maDeXuat,
+                                KyHieuThuKho = kyHieuThuKho
+                            }, tran);
+
+                            if (dongDX == 0)
+                            {
+                                tran.Rollback();
+                                return false;
+                            }
+
+                            tran.Commit();
+                            return true;
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception(XuLyLoiSql(ex));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi hệ thống khi duyệt đề xuất: " + ex.Message);
+            }
+        }
+        private string XuLyLoiSql(SqlException ex)
+        {
+            if (ex.Number == 2627 || ex.Number == 2601)
+            {
+                return "Ký hiệu linh kiện đã tồn tại trên hệ thống.";
+            }
+            else if (ex.Number == 547)
+            {
+                return "Dữ liệu vi phạm ràng buộc khóa ngoại hoặc CHECK trạng thái.";
+            }
+            else if (ex.Number == 515)
+            {
+                return "Vui lòng nhập đầy đủ các trường bắt buộc.";
+            }
+            else
+            {
+                return "Lỗi SQL (Mã " + ex.Number + "): " + ex.Message;
             }
         }
     }
